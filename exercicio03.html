@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-pt">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <script>
+      //Exercício 03
+      //- Cria um ficheiro chamado exercicio03.html;
+      //- Cria um formulário com um campo + um botão/input de submit + um botão/input de reset;
+      //- Ao ser submetido o formulário, deves adicionar uma mensagem de sucesso: um span que adicionas na página com
+      //uma mensagem à escolha.
+      //- Ao ser clicado em reset do formulário, deves adicionar uma mensagem de erro: um span que adicionas na página com
+      //uma mensagem à escolha.
+      //- Só podes ter uma mensagem de cada vez, e devem ter estilos diferentes: sucesso com letras verdes e erro com letras
+      //vermelhas.
+
+      const form = document.createElement("form");
+      const input = document.createElement("input");
+      const submitButton = document.createElement("button");
+      const resetButton = document.createElement("button");
+
+      input.type = "text";
+      submitButton.type = "submit";
+      resetButton.type = "reset";
+      submitButton.textContent = "Submit";
+      resetButton.textContent = "Reset";
+
+      form.appendChild(input);
+      form.appendChild(submitButton);
+      form.appendChild(resetButton);
+      document.body.appendChild(form);
+
+      const messageSpan = document.createElement("span");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        messageSpan.textContent = "Formulário submetido com sucesso!";
+        messageSpan.style.color = "green";
+        document.body.appendChild(messageSpan);
+      });
+
+      form.addEventListener("reset", function () {
+        messageSpan.textContent = "Formulário reiniciado!";
+        messageSpan.style.color = "red";
+        document.body.appendChild(messageSpan);
+      });
+    </script>
+  </body>
+</html>

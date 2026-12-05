@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-pt">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <script>
+      //Exercício 02
+      //- Cria um ficheiro chamado exercicio02.html;
+      //- Adiciona uma textarea com eventos focus e blur. Cada um destes deve chamar a mesma função, mas:
+      //Se for focus, faz console.log de: “Isto é um evento focus numa textarea”
+      //Se for blur, faz console.log de: “Isto é um evento blur numa textarea”
+      //- Adiciona 2 botões dinamicamente no html.
+      //Um dos botões ao ser clicado deve iniciar um setInterval que faça console.log da mensagem: “setInterval começou!”
+      //O outro botão ao ser clicado deve parar o setInterval iniciado.
+
+      const textarea = document.createElement("textarea");
+      document.body.appendChild(textarea);
+      const mostrarEvento = (evento) => {
+        if (evento.type === "focus") {
+          console.log("Isto é um evento focus numa textarea");
+        } else if (evento.type === "blur") {
+          console.log("Isto é um evento blur numa textarea");
+        }
+      };
+      textarea.addEventListener("focus", mostrarEvento);
+      textarea.addEventListener("blur", mostrarEvento);
+
+      const buttonStart = document.createElement("button");
+      buttonStart.textContent = "Iniciar setInterval";
+      document.body.appendChild(buttonStart);
+
+      const buttonStop = document.createElement("button");
+      buttonStop.textContent = "Parar setInterval";
+      document.body.appendChild(buttonStop);
+
+      let intervalId;
+
+      buttonStart.addEventListener("click", () => {
+        intervalId = setInterval(() => {
+          console.log("setInterval começou!");
+        }, 1000);
+      });
+
+      buttonStop.addEventListener("click", () => {
+        clearInterval(intervalId);
+      });
+    </script>
+  </body>
+</html>

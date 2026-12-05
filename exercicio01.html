@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-pt">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <script>
+      //- Cria um ficheiro chamado exercicio01.html;
+      //- Criar dinamicamente esta estrutura html:
+      //<div id=”container” class=”exercicio”>
+      //<span class=”exercicio”>Isto é o conteúdo da span</span>
+      //<div>
+      //- Fazer console.log de todos os elementos com a class exercicio.
+      //- Adiciona dinamicamente um button no início e outra no fim da div.
+      //- Adiciona o evento click à div. Este evento deve iniciar um setTimeout que faça console.log da mensagem: “o setTimeout
+      //começou!”
+      const div = document.createElement("div");
+      div.id = "container";
+      div.className = "exercicio";
+
+      const span = document.createElement("span");
+      span.className = "exercicio";
+      span.textContent = "Isto é o conteúdo da span";
+      document.body.appendChild(div);
+      div.appendChild(span);
+      document.querySelectorAll(".exercicio").forEach((element) => {
+        console.log(element);
+      });
+      
+      const buttonStart = document.createElement("button");
+      buttonStart.textContent = "Início";
+      div.insertBefore(buttonStart, div.firstChild);
+
+      const buttonEnd = document.createElement("button");
+      buttonEnd.textContent = "Fim";
+      div.appendChild(buttonEnd);
+      div.addEventListener("click", () => {
+        setTimeout(() => {
+          console.log("o setTimeout começou!");
+        }, 0);
+      });
+    </script>
+  </body>
+</html>
